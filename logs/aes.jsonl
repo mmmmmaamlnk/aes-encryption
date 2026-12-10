@@ -1,0 +1,6 @@
+{"ts": "2026-12-10T19:57:26Z", "level": "INFO", "msg": "enc", "mode": "GCM", "in": "data/sample.txt", "out": "outputs/sample.enc", "sec": 0.002, "taglen": 16}
+{"ts": "2026-12-10T19:59:16Z", "level": "INFO", "msg": "dec", "mode": "GCM", "in": "outputs/sample.enc", "out": "outputs/sample.dec", "sec": 0.001, "ok": true, "error": ""}
+{"ts": "2026-12-10T19:59:51Z", "level": "INFO", "msg": "enc", "mode": "CBC-HMAC", "in": "data/sample.txt", "out": "outputs/sample_cbc.enc", "sec": 0.0012, "taglen": 32}
+{"ts": "2026-12-10T20:00:24Z", "level": "INFO", "msg": "dec", "mode": "CBC-HMAC", "in": "outputs/sample_cbc.enc", "out": "outputs/sample_cbc.dec", "sec": 0.0002, "ok": false, "error": "Signature did not match digest."}
+{"ts": "2026-12-10T20:00:54Z", "level": "INFO", "msg": "dec", "mode": "CBC-HMAC", "in": "outputs/sample_cbc.enc", "out": "outputs/sample_cbc.dec", "sec": 0.0002, "ok": false, "error": "Signature did not match digest."}
+{"ts": "2026-12-10T20:04:09Z", "level": "INFO", "msg": "dec", "mode": "GCM", "in": "outputs/sample.enc.tampered", "out": "outputs/tampered.dec", "sec": 0.0001, "ok": false, "error": "'utf-8' codec can't decode byte 0xc5 in position 27: invalid continuation byte"}
