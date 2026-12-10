@@ -1,31 +1,26 @@
-# ЛР №4-5. Реалізація симетричного шифрування з використанням AES
+# ЛР №6 — SSL/TLS Client–Server Demo (поради)
 
-> Це **поради**, а не інструкція. Можливі неточності; перевіряйте офіційну документацію та політики.
+> Це **поради**, а не інструкція. Можливі неточності; звіряйтеся з офіційними мануалами.
 
 ## Вимоги
 - Python 3.10+
+- OpenSSL у системі (для скрипта генерування сертифікатів)
 - `pip install -r requirements.txt`
 
-## Швидкий старт
+## Кроки
 ```bash
-python aes_cli.py key new --label default
-python aes_cli.py enc --in data/sample.txt --out outputs/sample.enc --mode gcm --label default
-python aes_cli.py dec --in outputs/sample.enc --out outputs/sample.dec --label default
-python aes_cli.py bench --sizes 1MB 10MB --modes cbc gcm --repeat 3
-python tamper_demo.py --file outputs/sample.enc  # навмисне псування і перевірка
+# 0) Сертифікати (локальний CA → серверний серт)
+bash scripts/gencerts.sh
+
+# 1) Запустити сервер (TLS, логування)
+python server.py --host 127.0.0.1 --port 8443 --cert certs/server.crt --key certs/server.key --ca certs/ca.crt
+
+# 2) Клієнт: автентифікація та надсилання повідомлення
+python client.py --host 127.0.0.1 --port 8443 --ca certs/ca.crt --user alice --password secret --msg "hello TLS"
+
+# 3) Перевірка TLS-параметрів і логів
+python analyze_logs.py logs/server.jsonl
 ```
 
-## Структура
-- `aes_cli.py` — CLI/REPL (encrypt/decrypt/bench/key management)
-- `crypto_aes.py` — реалізація AES‑CBC+HMAC та AES‑GCM, формат контейнера
-- `key_manager.py` — PBKDF2, salt, key‑id, запобігання повторному використанню
-- `logger_setup.py` — JSON‑логер
-- `benchmark.py` — заміри продуктивності, CSV/MD
-- `tamper_demo.py` — імітація підміни шифртексту/тегу
-- `config.py` — параметри за замовчуванням
-- `data/` — вхідні дані; `logs/` — журнали; `outputs/` — результати
-
-## Попередження безпеки
-- Не використовуйте демо‑код у проді без аудиту.
-- Не повторюйте nonce/IV із тим самим ключем.
-- Не зберігайте «голі» ключі на диску.
+## Опційно: mTLS
+Додайте опції `--require-client-cert` для сервера і `--cert client.crt --key client.key` для клієнта (скрипт створює і клієнтські сертифікати).
